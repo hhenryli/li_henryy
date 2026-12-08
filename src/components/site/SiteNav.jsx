@@ -69,7 +69,7 @@ export default function SiteNav() {
           <NavLink to="/" end className={navClass}>Work</NavLink>
           <NavLink to="/other" className={navClass}>Other work</NavLink>
           <NavLink to="/about" className={navClass}>About</NavLink>
-          <a href="/li_henry_resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+          <a href="/henry_li_resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
         </nav>
         <div className="site-icons">
           {socials.map((s) => (

@@ -206,6 +206,55 @@ a.pmat:hover .pshot-wrap {
   letter-spacing: 0;
   font-variation-settings: normal;
 }
+/* Wraps the image so the play badge can sit on it */
+.otile-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+.otile-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  padding-left: 3px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: rgba(245, 244, 241, 0.92);
+  color: var(--ink);
+  box-shadow: 0 6px 16px -6px rgba(30, 28, 24, 0.4);
+  transition: transform 0.25s ease;
+}
+a.otile:hover .otile-play {
+  transform: scale(1.08);
+}
+/* Posters: taller mats, poster sized by height */
+.ogrid.tall .otile-mat {
+  aspect-ratio: 4 / 5;
+}
+.otile-mat img.is-poster {
+  width: auto;
+  height: 80%;
+  max-width: 80%;
+  object-fit: contain;
+  border-radius: 2px;
+}
+button.otile {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  cursor: zoom-in;
+}
 .otabs {
   display: flex;
   gap: 22px;
@@ -294,16 +343,43 @@ a.otile:hover .otile-mat img {
 
 /* Full width type rows */
 .tband {
-  background: var(--mat);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-  min-height: 220px;
-  padding: 40px clamp(24px, 5vw, 64px);
-  box-sizing: border-box;
+  --tsize: clamp(48px, 7vw, 96px);
 }
+.tband.is-long {
+  --tsize: clamp(44px, 6.4vw, 88px);
+}
+.site .tband-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  font-family: inherit;
+  font-weight: 400;
+  font-size: calc(var(--tsize) * var(--scale, 1));
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--ink);
+  caret-color: var(--ink);
+  cursor: text;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.site .tband-input:hover {
+  border-bottom-color: var(--bezel);
+}
+.site .tband-input:focus-visible {
+  border-bottom-color: var(--ink);
+}
+.site .tband-input::placeholder {
+  color: var(--ink-muted);
+}
+.site .tband-input::selection {
+  background: rgba(31, 31, 30, 0.14);
+}
+
 .tband b {
   font-weight: 400;
   font-size: clamp(48px, 7vw, 96px);
@@ -315,11 +391,24 @@ a.otile:hover .otile-mat img {
   font-size: clamp(36px, 5vw, 68px);
 }
 .tband span {
+  flex: 0 0 auto;
   font-size: clamp(18px, 2.2vw, 30px);
   line-height: 1.3;
   color: var(--ink-muted);
   text-align: right;
   max-width: 46%;
+}
+.tband-meta {
+  display: flex;
+  gap: 16px;
+}
+.site .tband-dl {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.site .tband-dl:hover {
+  color: var(--ink-muted);
 }
 
 @font-face { font-family: 'Spren'; src: url('../../assets/redesign/fonts/Spren.ttf'); font-display: swap; }
@@ -377,9 +466,25 @@ h1.cs-title {
   .ogrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .ogrid.tall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
+  .otabs {
+    flex-wrap: nowrap;
+    gap: 20px;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .otabs::-webkit-scrollbar {
+    display: none;
+  }
+  .site .otabs button {
+    flex: 0 0 auto;
+  }
   .site-top {
     grid-template-columns: minmax(0, 1fr) auto;
     padding: 20px 0;
@@ -427,6 +532,9 @@ h1.cs-title {
   .tband span {
     text-align: left;
     max-width: none;
+  }
+  .site .tband-input {
+    width: 100%;
   }
   .site .more-link {
     margin-top: 80px;

@@ -4,19 +4,24 @@ import SiteNav from './SiteNav.jsx';
 
 import tlWeb from '../../assets/redesign/tl_web.jpg';
 import tlMobile from '../../assets/redesign/tl_mobile.png';
+import tlVideo from '../../assets/redesign/videos/tigerlift.webm'
 import esWeb from '../../assets/redesign/es_web.jpg';
 import esMobile from '../../assets/redesign/es_screen.jpg';
 import fieldwork from '../../assets/redesign/field_full.jpg';
+import fieldworkVideo from '../../assets/redesign/videos/fieldwork.webm'
 import orderUpVideo from '../../assets/redesign/orderup.mp4';
 import orderUpPoster from '../../assets/redesign/orderup_poster.jpg';
 import plinky from '../../assets/redesign/plinky.jpg';
+import plinkyVideo from '../../assets/redesign/videos/plinky.webm'
 
 const projects = [
   {
     name: 'TigerLift',
     hero: true,
     img: tlWeb,
+    to: '/tigerlift',
     mobileImg: tlMobile,
+    hoverVideo: tlVideo,
     alt: 'TigerLift home screen with rideshare cards',
     tags: ['Figma', 'React'],
     line: 'A rideshare app for Princeton students, redesigned from Figma through the React frontend.',
@@ -33,6 +38,8 @@ const projects = [
   {
     name: 'Fieldwork',
     img: fieldwork,
+    href: 'https://github.com/hhenryli/naturejs',
+    hoverVideo: fieldworkVideo,
     alt: 'Fieldwork island map with field guide and satchel',
     tags: ['TypeScript', 'Devvit'],
     line: "A daily island exploration game for Reddit's Game of the Day hackathon.",
@@ -48,8 +55,9 @@ const projects = [
   },
   {
     name: 'Plinky Plights',
-    to: '/plinky',
+    href: 'https://benryhenry.itch.io/plinkyplights',
     img: plinky,
+    hoverVideo: plinkyVideo,
     alt: 'Plinky Plights gameplay',
     tags: ['Unity', 'C#'],
     line: 'A drag and jump platformer with 100+ plays.',
@@ -120,6 +128,8 @@ function ProjectCard({ p }) {
     <article className={`pcard${p.hero ? ' is-hero' : ''}`}>
       {p.to ? (
         <Link {...matProps} to={p.to} aria-label={p.name}>{media}</Link>
+      ) : p.href ? (
+        <a {...matProps} href={p.href} target='_none'>{media}</a>
       ) : (
         <div {...matProps}>{media}</div>
       )}

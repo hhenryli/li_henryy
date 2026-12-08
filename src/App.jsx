@@ -24,6 +24,10 @@ const Artbox = lazy(() => import('./components/Artbox.jsx'));
 const Sides = lazy(() => import('./components/Sides.jsx'));
 
 /* Design projects */
+const TigerLift = lazy(() => 
+  import('./components/Design/Tigerlift.jsx')
+);
+
 const OneTwentyEs = lazy(() =>
   import('./components/Design/120es.jsx')
 );
@@ -136,6 +140,7 @@ function App() {
           <Route path="/projectmono" element={<Mono />} />
           <Route path="/supercut" element={<Supercut />} />
 
+          <Route path="/tigerlift" element={<TigerLift />} />
           <Route path="/120es" element={<OneTwentyEs />} />
           <Route path="/cue" element={<Cue />} />
           <Route path="/haven" element={<Haven />} />
