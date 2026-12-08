@@ -1,7 +1,14 @@
 :root {
-  --background: #f5f5f5;
-  --foreground: #26231F;
-  --primary: #1641b7;
+  /* Redesign palette */
+  --background: #F5F4F1;
+  --mat: #ECEBE8;
+  --bezel: #D3D2CE;
+  --line: #DAD9D4;
+  --ink: #1F1F1E;
+  --ink-muted: #6F6E69;
+
+  --foreground: #1F1F1E;
+  --primary: #1F1F1E;
 
   --border: #D8D0C5;
   --border-light: #E8E3DB;
@@ -15,16 +22,16 @@
   --surface: #FFFFFF;
   --surface-warm: #F3F0EA;
 
-  --ink: #e9e8e6;
   --block-pink: #CD3B7F;
   --block-blue: #377ca8;
   /* swap in your own custom font here when you're ready */
-  --font-blob: 'Bricolage Grotesque', var(--font-sans);
+  --font-blob: var(--font-sans);
 }
 
 body {
   background-color: var(--background);
-  color: var(--text-primary);
+  color: var(--ink);
+  font-family: var(--font-sans);
   margin: 0;
   padding: 0;
   border-color: var(--border);
@@ -39,12 +46,15 @@ body {
                          tags, eyebrows, nav-adjacent detail text.
    ============================================================ */
 :root {
-  --font-serif: 'Cormorant Garamond', serif;
-  --font-thinserif: "Imbue", serif;
-  --font-sans: "Archivo", sans-serif;
-  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
-  --font-digital: "Geist Pixel", sans-serif;
-  --font-handwritten: 'Vibur', cursive;
+  /* Two fonts plus mono: Satoshi for everything, Instrument Serif used
+     sparingly for case study titles, IBM Plex Mono for small metadata.
+     The old serif, display, pixel and handwritten roles all map onto these. */
+  --font-sans: 'Satoshi', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-thinserif: var(--font-serif);
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-digital: var(--font-sans);
+  --font-handwritten: var(--font-sans);
 }
 
 /* ============================================================
@@ -125,7 +135,7 @@ a, li, p, button {
   font-size: 16px;
   line-height: 1.45;
   @media (max-width: 1080px) {
-    font-size: 10px;
+    font-size: 15px;
   }
 }
 
