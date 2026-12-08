@@ -1,7 +1,7 @@
 import React from 'react';
 import CaseStudy from '../CaseStudy.jsx';
 
-import cover from '../../assets/redesign/videos/Tigerlift.webm';
+import cover from '../../assets/redesign/videos/tigerlift.webm';
 import oldSplash from '../../assets/portfolio/design/Tigerlift/old_splash.jpg';
 import oldHome from '../../assets/portfolio/design/Tigerlift/old_home.jpg';
 import newHome from '../../assets/portfolio/design/Tigerlift/new_home.jpg';
