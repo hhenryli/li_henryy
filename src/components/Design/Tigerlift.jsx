@@ -1,12 +1,12 @@
 import React from 'react';
 import CaseStudy from '../CaseStudy.jsx';
 
-import cover from '../../assets/redesign/videos/tigerlift.webm';
-import oldSplash from '../../assets/portfolio/design/tigerlift/old_splash.jpg';
-import oldHome from '../../assets/portfolio/design/tigerlift/old_home.jpg';
-import newHome from '../../assets/portfolio/design/tigerlift/new_home.jpg';
-import cardCompare from '../../assets/portfolio/design/tigerlift/card_compare.jpg';
-import newMobile from '../../assets/portfolio/design/tigerlift/new_mobile.jpg';
+import cover from '../../assets/redesign/videos/Tigerlift.webm';
+import oldSplash from '../../assets/portfolio/design/Tigerlift/old_splash.jpg';
+import oldHome from '../../assets/portfolio/design/Tigerlift/old_home.jpg';
+import newHome from '../../assets/portfolio/design/Tigerlift/new_home.jpg';
+import cardCompare from '../../assets/portfolio/design/Tigerlift/card_compare.jpg';
+import newMobile from '../../assets/portfolio/design/Tigerlift/new_mobile.jpg';
 
 export default function TigerLift() {
   return (
