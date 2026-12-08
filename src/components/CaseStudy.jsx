@@ -265,6 +265,7 @@ export default function CaseStudy({
 
   return (
     <div className='relative flex flex-col'>
+      <Nav />
 
       <div className='flex-1'>
         <div className='md:max-w-[85%] py-12 w-full flex flex-col lg:flex-row'>
@@ -360,7 +361,7 @@ export default function CaseStudy({
                 </div>
 
                 <div className='flex flex-col'>
-                  <h1>{title}</h1>
+                  <h1 className="cs-title">{title}</h1>
                 </div>
 
                 <div className='flex md:flex-wrap md:flex-row flex-col gap-6 md:justify-between mt-8'>

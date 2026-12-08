@@ -5,7 +5,6 @@ import riveWasmUrl from "@rive-app/canvas/rive.wasm?url";
 
 
 import './index.css'
-import './assets/fonts/fonts.css'
 import App from './App.jsx'
 import { HashRouter } from 'react-router-dom'
 RuntimeLoader.setWasmUrl(riveWasmUrl);

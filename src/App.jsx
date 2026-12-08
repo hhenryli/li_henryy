@@ -1,12 +1,13 @@
 
 import React, { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 
 import ScrollTop from './components/ScrollTop.jsx';
 import SmoothScroll from './components/SmoothScroll.jsx';
 import CustomCursor from './components/CustomCursor.jsx';
 
-import Hero from './components/Hero.jsx';
+import Home from './components/site/Home.jsx';
+import OtherWork from './components/site/OtherWork.jsx';
 import Footer from './components/Footer.jsx';
 import { WorkshopPage } from './components/Workshops.jsx';
 
@@ -17,7 +18,6 @@ import './styles/styles.css';
 const About = lazy(() => import('./components/About.jsx'));
 const Play = lazy(() => import('./components/Play.jsx'));
 const Motion = lazy(() => import('./components/Motion.jsx'));
-const Work = lazy(() => import('./components/Work.jsx'));
 const Websites = lazy(() => import('./components/Websites.jsx'));
 const Contact = lazy(() => import('./components/Contact.jsx'));
 const Artbox = lazy(() => import('./components/Artbox.jsx'));
@@ -104,7 +104,7 @@ const Mousestopper = lazy(() =>
 
 function PageFallback() {
   return (
-    <div className="min-h-dvh w-full bg-[var(--primary)]" />
+    <div className="min-h-dvh w-full bg-[var(--background)]" />
   );
 }
 
@@ -117,12 +117,13 @@ function App() {
 
       <Suspense fallback={<PageFallback />}>
         <Routes>
-          <Route path="/" element={<Hero />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/other" element={<OtherWork />} />
 
           <Route path="/workshops/:id" element={<WorkshopPage />} />
           <Route path="/about" element={<About />} />
           <Route path="/artbox" element={<Artbox />} />
-          <Route path="/work" element={<Work />} />
+          <Route path="/work" element={<Navigate to="/" replace />} />
           <Route path="/motion" element={<Motion />} />
           <Route path="/sides" element={<Sides />} />
           <Route path="/websites" element={<Websites />} />
