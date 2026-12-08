@@ -96,10 +96,10 @@
   aspect-ratio: 2.25;
   padding: 4.5% 9%;
 }
-a.pmat .pshot {
+a.pmat .pshot-wrap {
   transition: transform 0.35s ease;
 }
-a.pmat:hover .pshot {
+a.pmat:hover .pshot-wrap {
   transform: translateY(-4px);
 }
 .pshot {
@@ -112,6 +112,28 @@ a.pmat:hover .pshot {
 }
 .pcard picture {
   display: contents;
+}
+.pshot-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+/* Placed over the screenshot by JS on hover, matching its exact box */
+.pvideo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  object-fit: cover;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  box-shadow: none;
+}
+.pvideo.is-playing {
+  opacity: 1;
 }
 .pmeta {
   display: flex;
@@ -412,7 +434,8 @@ h1.cs-title {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  a.pmat .pshot,
+  a.pmat .pshot-wrap,
+  .pvideo,
   .otile-mat img {
     transition: none;
   }

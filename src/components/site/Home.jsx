@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import SiteNav from './SiteNav.jsx';
 
@@ -40,8 +40,8 @@ const projects = [
   {
     name: 'Order Up',
     to: '/orderup',
-    video: orderUpVideo,
-    poster: orderUpPoster,
+    img: orderUpPoster,
+    hoverVideo: orderUpVideo,
     alt: 'Order Up gameplay seen through Snapchat Spectacles',
     tags: ['Lens Studio', 'TypeScript', 'Multiplayer'],
     line: 'A colocated multiplayer AR cooking game for Snapchat Spectacles. Most Creative Project, Princeton HCI.',
@@ -56,38 +56,72 @@ const projects = [
   },
 ];
 
-function Media({ p }) {
-  if (p.video) {
-    return (
-      <video
-        className="pshot"
-        src={p.video}
-        poster={p.poster}
-        autoPlay
-        muted
-        loop
-        playsInline
-        aria-label={p.alt}
-      />
-    );
-  }
+// To add a hover clip to a card, import the video at the top of this file and
+// set `hoverVideo` on the project. Keep clips short (3 to 8 seconds), silent,
+// and the same aspect ratio as the screenshot so nothing jumps on hover.
+function Media({ p, videoRef }) {
   return (
-    <picture>
-      {p.mobileImg && <source media="(max-width: 640px)" srcSet={p.mobileImg} />}
-      <img className="pshot" src={p.img} alt={p.alt} loading={p.hero ? 'eager' : 'lazy'} />
-    </picture>
+    <span className="pshot-wrap">
+      <picture>
+        {p.mobileImg && <source media="(max-width: 640px)" srcSet={p.mobileImg} />}
+        <img className="pshot" src={p.img} alt={p.alt} loading={p.hero ? 'eager' : 'lazy'} />
+      </picture>
+      {p.hoverVideo && (
+        <video
+          ref={videoRef}
+          className="pshot pvideo"
+          src={p.hoverVideo}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden="true"
+        />
+      )}
+    </span>
   );
 }
 
+const canHover = () =>
+  typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches;
+
 // Cards without a `to` render as plain boxes until their case study page exists.
 function ProjectCard({ p }) {
-  const media = <Media p={p} />;
+  const videoRef = useRef(null);
+
+  const start = () => {
+    const v = videoRef.current;
+    if (!v || !canHover()) return;
+    // Size the clip to the screenshot it covers so the bezel stays put.
+    const img = v.parentElement.querySelector('img');
+    if (img) {
+      Object.assign(v.style, {
+        left: `${img.offsetLeft}px`,
+        top: `${img.offsetTop}px`,
+        width: `${img.offsetWidth}px`,
+        height: `${img.offsetHeight}px`,
+      });
+    }
+    v.classList.add('is-playing');
+    v.play().catch(() => {});
+  };
+  const stop = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.classList.remove('is-playing');
+    v.pause();
+    v.currentTime = 0;
+  };
+
+  const media = <Media p={p} videoRef={videoRef} />;
+  const matProps = { className: 'pmat', onMouseEnter: start, onMouseLeave: stop, onFocus: start, onBlur: stop };
+
   return (
     <article className={`pcard${p.hero ? ' is-hero' : ''}`}>
       {p.to ? (
-        <Link className="pmat" to={p.to} aria-label={p.name}>{media}</Link>
+        <Link {...matProps} to={p.to} aria-label={p.name}>{media}</Link>
       ) : (
-        <div className="pmat">{media}</div>
+        <div {...matProps}>{media}</div>
       )}
       <div className="pmeta">
         <h2>{p.name}</h2>
